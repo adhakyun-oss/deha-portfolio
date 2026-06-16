@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Muhammad Adha Bin Jamaludin — Portfolio</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <style>
+            * { box-sizing: border-box; }
+            html { scroll-behavior: smooth; }
+
+            body {
+                font-family: 'Inter', sans-serif;
+                background: #f8f9fa;
+                color: #212529;
+                font-size: 1rem;
+                line-height: 1.6;
+            }
+
+            /* NAV */
+            .site-nav {
+                background: #1a1a2e;
+                padding: 0 2rem;
+                height: 56px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                position: fixed;
+                top: 0; left: 0; right: 0;
+                z-index: 100;
+            }
+
+            .nav-brand {
+                color: #fff;
+                font-weight: 500;
+                font-size: 0.95rem;
+                text-decoration: none;
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 2rem;
+                list-style: none;
+                margin: 0; padding: 0;
+            }
+
+            .nav-links a {
+                color: #ccc;
+                text-decoration: none;
+                font-size: 0.9rem;
+                transition: color 0.2s;
+            }
+
+            .nav-links a:hover { color: #fff; }
+
+            /* HERO */
+            .hero {
+                background: #f0f2f5;
+                padding: 7rem 1rem 4rem;
+                text-align: center;
+                border-bottom: 1px solid #e0e0e0;
+            }
+
+            .hero-avatar {
+                width: 140px;
+                height: 140px;
+                border-radius: 50%;
+                border: 3px solid #4a90d9;
+                background: #dce3ed;
+                margin: 0 auto 1.5rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+            }
+
+            .hero-avatar svg {
+                width: 80px;
+                height: 80px;
+                opacity: 0.35;
+            }
+
+            .hero h1 {
+                font-size: clamp(1.75rem, 5vw, 2.75rem);
+                font-weight: 300;
+                letter-spacing: -0.01em;
+                margin-bottom: 0.5rem;
+                color: #1a1a2e;
+            }
+
+            .hero .role {
+                color: #6c757d;
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .btn-primary-custom {
+                background: #1a6ed8;
+                color: #fff;
+                border: none;
+                border-radius: 6px;
+                padding: 0.7rem 2rem;
+                font-size: 0.95rem;
+                font-weight: 500;
+                text-decoration: none;
+                display: inline-block;
+                transition: background 0.2s;
+            }
+
+            .btn-primary-custom:hover { background: #155bb5; color: #fff; }
+
+            /* SECTIONS */
+            .section {
+                padding: 3.5rem 1.5rem;
+                max-width: 960px;
+                margin: 0 auto;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+                font-weight: 700;
+                margin-bottom: 1rem;
+                color: #1a1a2e;
+            }
+
+            .about-text {
+                color: #495057;
+                max-width: 680px;
+                font-size: 0.97rem;
+            }
+
+            /* DIVIDER */
+            .divider {
+                border: none;
+                border-top: 1px solid #dee2e6;
+                margin: 0;
+            }
+
+            /* WORK EXPERIENCE */
+            .exp-item {
+                display: flex;
+                gap: 1rem;
+                padding: 1.25rem 0;
+                border-bottom: 1px solid #f0f0f0;
+            }
+
+            .exp-dot {
+                width: 10px;
+                height: 10px;
+                background: #1a6ed8;
+                border-radius: 50%;
+                margin-top: 0.45rem;
+                flex-shrink: 0;
+            }
+
+            .exp-role { font-weight: 600; font-size: 0.97rem; color: #1a1a2e; }
+            .exp-company { color: #6c757d; font-size: 0.88rem; }
+            .exp-period { color: #adb5bd; font-size: 0.82rem; }
+            .exp-list { color: #63666d; font-size: 0.90rem; }
+
+            /* PROJECTS SECTION */
+            .projects-section {
+                background: #fff;
+                padding: 3.5rem 1.5rem;
+                border-top: 1px solid #dee2e6;
+                border-bottom: 1px solid #dee2e6;
+            }
+
+            .projects-inner {
+                max-width: 960px;
+                margin: 0 auto;
+            }
+
+            .projects-title {
+                text-align: center;
+                font-size: 1.75rem;
+                font-weight: 700;
+                margin-bottom: 2.5rem;
+                color: #1a1a2e;
+            }
+
+            .project-card {
+                background: #fff;
+                border: 1px solid #dee2e6;
+                border-radius: 10px;
+                padding: 1.75rem;
+            }
+
+            .project-name {
+                font-weight: 700;
+                font-size: 1rem;
+                color: #1a1a2e;
+                margin-bottom: 0.25rem;
+            }
+
+            .project-client {
+                color: #6c757d;
+                font-size: 0.88rem;
+            }
+
+            .project-period {
+                color: #adb5bd;
+                font-size: 0.82rem;
+                margin-bottom: 1rem;
+            }
+
+            .tech-tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .tech-tag {
+                border: 1px solid #dee2e6;
+                border-radius: 6px;
+                padding: 0.3rem 0.75rem;
+                font-size: 0.8rem;
+                color: #495057;
+                background: #f8f9fa;
+            }
+
+            /* SKILLS */
+            .skills-section {
+                padding: 3.5rem 1.5rem;
+                max-width: 960px;
+                margin: 0 auto;
+            }
+
+            .skill-tag {
+                border: 1px solid #dee2e6;
+                border-radius: 8px;
+                padding: 0.7rem 1.5rem;
+                font-size: 0.9rem;
+                color: #495057;
+                background: #fff;
+                text-align: center;
+            }
+
+            /* CONTACT */
+            .contact-section {
+                background: #fff;
+                border-top: 1px solid #dee2e6;
+                padding: 3.5rem 1.5rem;
+                text-align: center;
+            }
+
+            .contact-section h2 {
+                font-size: 1.5rem;
+                font-weight: 700;
+                margin-bottom: 0.75rem;
+            }
+
+            .contact-section p { color: #6c757d; margin-bottom: 0.4rem; }
+
+            .contact-section a {
+                color: #1a6ed8;
+                text-decoration: none;
+            }
+
+            /* FOOTER */
+            footer {
+                background: #1a1a2e;
+                color: #adb5bd;
+                text-align: center;
+                padding: 1.25rem;
+                font-size: 0.82rem;
+            }
+
+            @media (max-width: 767px) {
+                .nav-links { display: none; }
+            }
+        </style>
+    </head>
+    <body>
+
+        <!-- NAV -->
+        <nav class="site-nav">
+            <a href="#top" class="nav-brand">Muhammad Adha Bin Jamaludin - Portfolio</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- HERO -->
+        <header class="hero" id="top">
+            <div class="hero-avatar">
+                <!-- Replace the SVG below with an <img src="your-photo.jpg"> tag -->
+                <!-- <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="40" cy="30" r="16" fill="#adb5bd"/>
+                    <ellipse cx="40" cy="68" rx="26" ry="18" fill="#adb5bd"/>
+                </svg> -->
+                <img src="adha.png" alt="Muhammad Adha" style="width:100%;height:100%;object-fit:cover;">
+            </div>
+            <h1>Hello, I'm Muhammad Adha Bin Jamaludin</h1>
+            <p class="role">Full Stack Laravel Developer</p>
+            <a href="#projects" class="btn-primary-custom">View My Work</a>
+        </header>
+
+        <!-- ABOUT -->
+        <div class="divider"></div>
+        <div class="section" id="about">
+            <h2 class="section-title">About Me</h2>
+            <p class="about-text">
+                I'm a passionate web developer specializing in Laravel and modern front-end frameworks. 
+                I love building clean, functional, and beautiful web applications.
+            </p>
+        </div>
+
+        <!-- WORK EXPERIENCE -->
+        <div class="divider"></div>
+        <div class="section" id="experience">
+            <h2 class="section-title">Work Experience</h2>
+
+            <div class="exp-item">
+                <div class="exp-dot"></div>
+                <div>
+                    <div class="exp-role">Data Envelopment Analysis SDN BHD</div>
+                    <div class="exp-company">Cyberjaya, Selangor</div>
+                    <div class="exp-period">December 2020 – October 2025 </div>
+                    <div class="exp-list">
+                        <li>
+                            Starting as Internship on December 2020 until April 2021 and joined project Housing Integrated Management System.
+                        </li>
+                        <li>
+                            Joined the Company on May 2021 and continue project Housing Integrated Management System until November 2023.
+                        </li>
+                        <li>
+                            Joined e-Hasil Team to Helping and Handling Database system at Pejabat Tanah & Galian Selangor on December 2023 until Jun 2024.
+                        </li>
+                        <li>
+                            Joined Sains SiBMA project on July 2024 until July 2025
+                        </li>
+                    </div>
+                </div>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-dot"></div>
+                <div>
+                    <div class="exp-role">Zen Computer System SDN BHD</div>
+                    <div class="exp-company">Cyberjaya, Selangor</div>
+                    <div class="exp-period">November 2025 – Present</div>
+                    <div class="exp-list">
+                        <li> 
+                            Starting as Solution Developer on November 2025 
+                        </li>
+                        <li> 
+                            Joined JKR Skala 2.0 Team Project and Handling Module RekaBentuk and Fixing PraPerancangan 
+                        </li>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROJECTS -->
+        <section class="projects-section" id="projects">
+            <div class="projects-inner">
+                <h2 class="projects-title">My Projects</h2>
+                <div class="row g-4">
+
+                    <div class="col-md-3" data-bs-toggle="modal" data-bs-target="#himsModal">
+                        <div class="project-card h-100">
+                            <div class="project-name">Housing Integrated Management System</div>
+                            <div class="project-client">Kementerian Perumahan &amp; Kerajaan Tempatan</div>
+                            <div class="project-period">[ 2020 December – 2023 November ]</div>
+                            <div class="tech-tags">
+                                <span class="tech-tag">Laravel</span>
+                                <span class="tech-tag">Bootstrap</span>
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">PHP</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="project-card h-100">
+                            <div class="project-name">e-Hasil</div>
+                            <div class="project-client">Pejabat Tanah & Galian Selangor</div>
+                            <div class="project-period">[ 2023 December – 2024 Jun ]</div>
+                            <div class="tech-tags">
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">SQL Query</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3" data-bs-toggle="modal" data-bs-target="#sibmaModal">
+                        <div class="project-card h-100">
+                            <div class="project-name">Sains SiBMA</div>
+                            <div class="project-client">Syarikat Air Negeri Sembilan</div>
+                            <div class="project-period">[ 2024 July – 2025 July ]</div>
+                            <div class="tech-tags">
+                                <span class="tech-tag">Laravel</span>
+                                <span class="tech-tag">Tailwind</span>
+                                <span class="tech-tag">NodeJS</span>
+                                <span class="tech-tag">ReactJS</span>
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">PHP</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3" data-bs-toggle="modal" data-bs-target="#skala2Modal">
+                        <div class="project-card h-100">
+                            <div class="project-name">JKR Skala 2.0</div>
+                            <div class="project-client">Jabatan Kerja Raya Malaysia</div>
+                            <div class="project-period">[ 2025 November – Present ]</div>
+                            <div class="tech-tags">
+                                <span class="tech-tag">Laravel</span>
+                                <span class="tech-tag">Bootstrap</span>
+                                <span class="tech-tag">Docker</span>
+                                <span class="tech-tag">PostgreSQL</span>
+                                <span class="tech-tag">PHP</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <div class="skills-section" id="skills">
+            <h2 class="section-title">Skills</h2>
+            <div class="row g-3">
+                <div class="col-6 col-md-3"><div class="skill-tag">Laravel</div></div>
+                <div class="col-6 col-md-3"><div class="skill-tag">Bootstrap</div></div>
+                <div class="col-6 col-md-3"><div class="skill-tag">JavaScript</div></div>
+                <div class="col-6 col-md-3"><div class="skill-tag">MySQL</div></div>
+                <div class="col-6 col-md-3"><div class="skill-tag">PHP</div></div>
+                <div class="col-6 col-md-3"><div class="skill-tag">PostgreSQL</div></div>
+                <div class="col-6 col-md-3"><div class="skill-tag">ReactJS</div></div>
+                <div class="col-6 col-md-3"><div class="skill-tag">WebDeveloper</div></div>
+                <div class="col-6 col-md-3"><div class="skill-tag">Tailwind CSS</div></div>
+                <div class="col-6 col-md-3"><div class="skill-tag">Docker</div></div>
+                <div class="col-6 col-md-3"><div class="skill-tag">Git</div></div>
+            </div>
+        </div>
+
+        <!-- For Modal -->
+        <!-- HIMS -->
+        <div class="modal fade" id="himsModal" tabindex="-1" aria-labelledby="himsModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="himsModalLabel">Housing Integrated Management System [HIMS]</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="text-align:justify">
+                        <div class="card-body">
+                            HIMS is a system developed for the Ministry of Housing and Local Government (Kementerian Perumahan & Kerajaan Tempatan) to manage housing-related data 
+                            and processes. The system is built using Laravel, a popular PHP framework, along with Bootstrap for the frontend design. It utilizes MySQL as 
+                            the database to store and manage data efficiently. The system is designed to streamline housing management tasks, improve data accuracy, and enhance 
+                            overall efficiency in handling housing-related operations for the ministry.
+                        </div>
+                        <hr>
+                        <div class="accordion" id="HIMS_MODULES">
+                            <div class="accordion-item">
+                                <div class="accordion-header p-3 fw-bold" id="hims_headingTitle">
+                                    The Modules in HIMS I have worked on are :-
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="hims_headingOne">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                    data-bs-target="#ProjekTerbengkalai" aria-expanded="false" aria-controls="ProjekTerbengkalai">
+                                        Pengurusan Projek Terbengkalai
+                                    </button>
+                                </h2>
+                                <div id="ProjekTerbengkalai" class="accordion-collapse collapse" aria-labelledby="hims_headingOne" data-bs-parent="#HIMS_MODULES">
+                                    <div class="accordion-body">
+                                        <strong> Pengurusan Projek Terbengkalai </strong> is a module that tracks and manages abandoned projects and allowing users to review and update 
+                                        the data project data. Users can make letter , pdf and certificate for project and forward it to the management for the verification.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="hims_headingTwo">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                    data-bs-target="#ProjekTeknikal" aria-expanded="false" aria-controls="ProjekTeknikal">
+                                        Pengurusan Projek Teknikal
+                                    </button>
+                                </h2>
+                                <div id="ProjekTeknikal" class="accordion-collapse collapse" aria-labelledby="hims_headingTwo" data-bs-parent="#HIMS_MODULES">
+                                    <div class="accordion-body">
+                                        <strong> Pengurusan Projek Teknikal </strong> is a module that tracks and manages data within technical status. Users also can integrates projects 
+                                        data from SSM under categorizing technical status and including those on hold or under the abandoned project.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="hims_headingThree">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                    data-bs-target="#PengurusanPengguna" aria-expanded="false" aria-controls="PengurusanPengguna">
+                                        Pengurusan Pengguna
+                                    </button>
+                                </h2>
+                                <div id="PengurusanPengguna" class="accordion-collapse collapse" aria-labelledby="hims_headingThree" data-bs-parent="#HIMS_MODULES">
+                                    <div class="accordion-body">
+                                        <strong> Pengurusan Pengguna </strong> is a modules handle by Teknologi Maklumat and Administrators. Allowing users from Teknologi 
+                                        Maklumat to add , edit and lock users as well assign permission and roles for accessing the specific modules they were assign. 
+                                        Teknologi Maklumat user also can control the kod from table and add new roles or permission to the system without using 
+                                        command or accesing the database to add the new data.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="hims_headingFour">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#LaporanTerbengkalaiTeknikal" aria-expanded="false" aria-controls="LaporanTerbengkalaiTeknikal">
+                                        Laporan Pengurusan Projek Terbengkalai & Teknikal
+                                    </button>
+                                </h2>
+                                <div id="LaporanTerbengkalaiTeknikal" class="accordion-collapse collapse" aria-labelledby="hims_headingFour" data-bs-parent="#HIMS_MODULES">
+                                    <div class="accordion-body">
+                                        - <strong> Laporan Projek Terbengkalai </strong> is a report and analysis data from the modules Pengurusan Projek Terbengkalai. 
+                                        The report and analysis data can generate base on Years or State of Projects. 
+                                        <br>
+                                        - <strong> Laporan Projek Teknikal </strong> is also a report and analysis data from the modules Pengurusan Projek Teknikal. 
+                                        The report and analysis data can generate base on Years or State of Projects.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="hims_headingFive">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                    data-bs-target="#AduanPengguna" aria-expanded="false" aria-controls="AduanPengguna">
+                                        Pengurusan Aduan Pengguna
+                                    </button>
+                                </h2>
+                                <div id="AduanPengguna" class="accordion-collapse collapse" aria-labelledby="hims_headingFive" data-bs-parent="#HIMS_MODULES">
+                                    <div class="accordion-body">
+                                        <strong> Pengurusan Aduan Pengguna </strong> is a module that track bug , error of data and complain of user projects. 
+                                        User from the Bahagian or from the Project can send aduan to the Teknologi Maklumat or Administrators to review the aduan and 
+                                        fix it. After fixing the aduan, User from Bahagian or Project can view the feedback and review the data that has been fixed.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- SiBMA -->
+        <div class="modal fade" id="sibmaModal" tabindex="-1" aria-labelledby="sibmaModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="sibmaModalLabel">SAINS SiBMA</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="text-align:justify">
+                        <div class="card-body">
+                            SiBMA is a system developed for the Syarikat Air Negeri Sembilan (SAINS) to manage water billing and assign meter reader to the each
+                            area at Negeri Sembilan State. The system is built using Laravel, a popular PHP Framework, along with tailwind and nodejs for the frontend 
+                            design. It utilizes MySQL as the database to store and manage data efficiently. The system is designed to streamline data from the handheld 
+                            meter reader to the system to accuracy the water billing for the each house.
+                        </div>
+                        <hr>
+                        <div class="accordion" id="SIBMA_MODULES">
+                            <div class="accordion-item">
+                                <div class="accordion-header p-3 fw-bold" id="sibma_headingTitle">
+                                    The Modules in SiBMA I have worked on are :-
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="sibma_headingOne">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                    data-bs-target="#PengurusanMeter" aria-expanded="false" aria-controls="PengurusanMeter">
+                                        Pengurusan Meter
+                                    </button>
+                                </h2>
+                                <div id="PengurusanMeter" class="accordion-collapse collapse" aria-labelledby="sibma_headingOne" data-bs-parent="#SIBMA_MODULES">
+                                    <div class="accordion-body">
+                                        <strong> Pengurusan Meter </strong> is a modules that track and manage Meter Reader , Mobile Printer and HandHeld. User can add 
+                                        Meter Reader data and assign the Meter Reader to the team for each State and set the Mobile Printer and HandHeld. User also can add 
+                                        and edit the device Mobile Printer and HandHeld including the status for the each device. User also can configures billing massages 
+                                        displayed on customer bills.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="sibma_headingTwo">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                    data-bs-target="#PengurusanTarif" aria-expanded="false" aria-controls="PengurusanTarif">
+                                        Pengurusan Tariff
+                                    </button>
+                                </h2>
+                                <div id="PengurusanTarif" class="accordion-collapse collapse" aria-labelledby="sibma_headingTwo" data-bs-parent="#SIBMA_MODULES">
+                                    <div class="accordion-body">
+                                        <strong> Pengurusan Tariff </strong> is a modules that track and manages the billing system. User can add , edit and manage the 
+                                        Tariff status.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="sibma_headingThree">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                    data-bs-target="#PengurusanPengguna_sibma" aria-expanded="false" aria-controls="PengurusanPengguna_sibma">
+                                        Pengurusan Pengguna
+                                    </button>
+                                </h2>
+                                <div id="PengurusanPengguna_sibma" class="accordion-collapse collapse" aria-labelledby="sibma_headingThree" data-bs-parent="#SIBMA_MODULES">
+                                    <div class="accordion-body">
+                                        <strong> Pengurusan Pengguna </strong> is a modules handle by Teknologi Maklumat and Administrators. Allowing users from Teknologi 
+                                        Maklumat to add , edit and lock users as well assign permission and roles for accessing the specific modules they were assign. 
+                                        Teknologi Maklumat user also can control the kod from table and add new roles or permission to the system without using 
+                                        command or accesing the database to add the new data.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="sibma_headingFive">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                    data-bs-target="#AduanPengguna_sibma" aria-expanded="false" aria-controls="AduanPengguna_sibma">
+                                        Pengurusan Aduan
+                                    </button>
+                                </h2>
+                                <div id="AduanPengguna_sibma" class="accordion-collapse collapse" aria-labelledby="sibma_headingFive" data-bs-parent="#SIBMA_MODULES">
+                                    <div class="accordion-body">
+                                        <strong> Pengurusan Aduan Pengguna </strong> is a module that track bug , error of data and complain of user projects. 
+                                        User from the Bahagian can send aduan to the Teknologi Maklumat or Administrators to review the aduan and 
+                                        fix it. After fixing the aduan, User from Bahagian can view the feedback and review the data that has been fixed.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Skala 2.0 -->
+        <div class="modal fade" id="skala2Modal" tabindex="-1" aria-labelledby="skala2ModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="skala2ModalLabel">JKR SKALA 2.0</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="card-body">
+                            SiBMA is a system developed for the Syarikat Air Negeri Sembilan (SAINS) to manage water billing and assign meter reader to the each
+                            area at Negeri Sembilan State. The system is built using Laravel, a popular PHP Framework, along with tailwind and nodejs for the frontend 
+                            design. It utilizes MySQL as the database to store and manage data efficiently. The system is designed to streamline data from the handheld 
+                            meter reader to the system to accuracy the water billing for the each house.
+                        </div>
+                        <hr>
+                        <div class="accordion" id="SKALA_MODULES">
+                            <div class="accordion-item">
+                                <div class="accordion-header p-3 fw-bold" id="skala_headingTitle">
+                                    The Modules in SiBMA I have worked on are :-
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="skala_headingOne">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                    data-bs-target="#SuratUtilitiSafety" aria-expanded="false" aria-controls="SuratUtilitiSafety">
+                                        Surat Utiliti & Surat Susun Atur Safety
+                                    </button>
+                                </h2>
+                                <div id="SuratUtilitiSafety" class="accordion-collapse collapse" aria-labelledby="skala_headingOne" data-bs-parent="#SKALA_MODULES">
+                                    <div class="accordion-body">
+                                        <strong> Surat Utiliti & Surat Susun Atur </strong> is a modules for making documentation and save it on system. After the progress its complete 
+                                        the documentation will be going to the next phase for other user to review.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="skala_headingTwo">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                    data-bs-target="#PraRekaBentukVE" aria-expanded="false" aria-controls="PraRekaBentukVE">
+                                        Mesyuart Pra-Rekabentuk & Laporan VE
+                                    </button>
+                                </h2>
+                                <div id="PraRekaBentukVE" class="accordion-collapse collapse" aria-labelledby="skala_headingTwo" data-bs-parent="#SKALA_MODULES">
+                                    <div class="accordion-body">
+                                        <strong> Mesyuarat Pra-Rekabentuk & Laporan VE </strong> is a modules for uploading Meeting and Report document to the system for the higher up to view the document.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="skala_headingThree">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                                    data-bs-target="#AwalanTerperinci" aria-expanded="false" aria-controls="AwalanTerperinci">
+                                        RekaBentuk Awalan & Terperinci
+                                    </button>
+                                </h2>
+                                <div id="AwalanTerperinci" class="accordion-collapse collapse" aria-labelledby="skala_headingThree" data-bs-parent="#SKALA_MODULES">
+                                    <div class="accordion-body">
+                                        <strong> RekaBentuk Awalan & Terperinci </strong> is a modules to handle meeting progress from Kajian Semula to Verifikasi and lastly to Validasi to complete the task. 
+                                        Each of them is different through meeting to meeting and saved into Documentation.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACT -->
+        <section class="contact-section" id="contact">
+            <h2>Contact</h2>
+            <p>Feel free to reach out for collaborations or just a friendly hello!</p>
+            <p><a href="mailto:adha@example.com">adhakyun@gmail.com</a></p>
+            <p style="margin-top: 1rem;">
+                <a href="https://github.com/adhakyun-oss" style="margin: 0 0.75rem; color: #6c757d; font-size: 0.9rem;">GitHub</a>
+                <a href="https://gitlab.com/dehacrabby" style="margin: 0 0.75rem; color: #6c757d; font-size: 0.9rem;">GitLab</a>
+                <a href="https://www.linkedin.com/in/muhammad-adha-jamaludin-31326b386/" style="margin: 0 0.75rem; color: #6c757d; font-size: 0.9rem;">LinkedIn</a>
+            </p>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <p style="margin:0">© 2026 Muhammad Adha Bin Jamaludin. All rights reserved.</p>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
